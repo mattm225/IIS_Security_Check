@@ -1,8 +1,8 @@
 # IIS Security Check: NemesIIS and IIS2Bleed Patch Status and IIS Log Scanner (PowerShell)
 
 A single PowerShell script that checks Windows servers running Microsoft IIS for the December 2026 **NemesIIS (CVE-2026-142748)** and **IIS2Bleed (CVE-2026-145705)** fixes, and scans IIS logs, the Windows temp folder and other indicators for signs of compromise. It produces one HTML report with two tabs (**Patch status** and **Scanning**), plus CSV files for Excel.
-![ISS Security Check WebApppp](./3_WebApp_Screenshot.png)
-*Figure 1: IIS Security Cleck WebApp.*
+![ISS Security Check WebApp](./3_WebApp_Screenshot.png)
+*Figure 1: IIS Security Check WebApp.*
 
 - **Patch status tab**: is IIS installed (running or not), and are the Windows cumulative update (IIS2Bleed, HTTP.sys) and the .NET Framework update (NemesIIS) installed? KB numbers link to the Microsoft Update Catalog, and an "Updates to install" table lists only the missing updates for each computer's OS and installed .NET Framework versions, in install order, with restart guidance. In the live report each computer has **Refresh**, **Install updates** and, when it needs a restart, **Restart** buttons, plus tick boxes for doing the same to several computers at once.
 - **Scanning tab**: everything the scan found, in one place. The top summarizes **all servers**: one section each for the log scan, the temp files and the hunt findings, where every finding shows **how many servers have it and which ones** (click a name to jump to that server). Below, **each server has its own collapsed section** with summary chips (log matches, temp files, hunt findings); open it for the full detail. A **search box** finds the same text across servers: every word must match, put **`-`** in front of a word to exclude it (`php-cgi -where.exe` shows rows with php-cgi but not where.exe; `-ISWEB1` hides that computer), and use quotes for a phrase (`"end sub"`, `-"Program Files"`). Computers whose only remaining rows are excluded are hidden. The same rules work in each table's search box and in the filter box under every column heading (for example `-php` in the Subject filter). To search for text that starts with a minus sign, put it in quotes (`"-enc"`). Floating **Top / Expand all / Collapse all** buttons help with long pages. The scan covers:
@@ -29,7 +29,8 @@ Keywords: IIS security, IIS log analysis, Windows Server patch compliance, CVE-2
 - Domain mode: the Active Directory PowerShell module (RSAT).
 
 ## Quick start
-
+![ISS Security Check Run Menu](./1_PowerShell_RunMenu.png)
+*Figure 1: IIS Security Check Run Menu.*
 Run the script with no mode option (or press F5 in PowerShell ISE) and a menu asks how to run it: this computer, named servers, a server list file, all domain servers, or all domain computers. It then asks about log scanning, days of logs, and credentials. Typing `-Local`, `-ComputerName`, `-ComputerListFile` or `-Domain` skips the menu, as do `-NoMenu` and `-NoBrowser`.
 
 ```powershell
@@ -53,7 +54,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 # Unattended (scheduled task / RMM)
 powershell.exe -ExecutionPolicy Bypass -File .\IIS_Security_Check.ps1 -Domain -ServersOnly -NoBrowser
 ```
-
+![ISS Security Check PowerShell Results](./1_PowerShell_Results.png)
+*Figure 1: IIS Security Check PowerShell Results.*
 ## Live report: Refresh, Install updates and Restart
 
 After a scan the report opens as a web page served by the script on your own computer (`http://127.0.0.1:<port>/`, reachable only from this computer, and only with the secret link the script prints). While the script window stays open, the **Patch status** tab has:
