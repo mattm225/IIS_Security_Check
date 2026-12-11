@@ -1,6 +1,7 @@
 # IIS Security Check: NemesIIS and IIS2Bleed Patch Status and IIS Log Scanner (PowerShell)
 
 A single PowerShell script that checks Windows servers running Microsoft IIS for the December 2026 **NemesIIS (CVE-2026-142748)** and **IIS2Bleed (CVE-2026-145705)** fixes, and scans IIS logs, the Windows temp folder and other indicators for signs of compromise. It produces one HTML report with two tabs (**Patch status** and **Scanning**), plus CSV files for Excel. You are able to patch computers directly from the web app, reboot and refresh thier patch status.
+
 ![ISS Security Check WebApp](./3_WebApp_Screenshot.png)
 *Figure 1: IIS Security Check WebApp.*
 
