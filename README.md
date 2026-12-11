@@ -54,7 +54,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 # Unattended (scheduled task / RMM)
 powershell.exe -ExecutionPolicy Bypass -File .\IIS_Security_Check.ps1 -Domain -ServersOnly -NoBrowser
 ```
-![ISS Security Check PowerShell Results](./1_PowerShell_Results.png)
+![ISS Security Check PowerShell Results](./2_PowerShell_Results.png)
 *Figure 1: IIS Security Check PowerShell Results.*
 ## Live report: Refresh, Install updates and Restart
 
